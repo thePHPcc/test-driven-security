@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ note.title }} — NoteHub{% endblock %}
+
+{% block body %}
+    <h1>{{ note.title }}</h1>
+    <p class="meta">by {{ note.author }} on {{ note.createdAt|date('Y-m-d H:i') }}</p>
+
+    {# VULNERABLE: Using |raw disables Twig's auto-escaping (CWE-79) #}
+    <div class="note-content">{{ note.content|raw }}</div>
+
+    {% if note.id %}
+    <form action="{{ path('note_delete', {id: note.id}) }}" method="post">
+        <input type="hidden" name="author" value="{{ note.author }}">
+        <button type="submit">Delete Note</button>
+    </form>
+    {% endif %}
+
+    <p><a href="{{ path('note_index') }}">Back to notes</a></p>
+{% endblock %}

@@ -1,0 +1,41 @@
+{
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "App\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.5.2"
+        },
+        "classmap-authoritative": true,
+        "optimize-autoloader": true,
+        "sort-packages": true,
+        "allow-plugins": {
+            "symfony/flex": true,
+            "symfony/runtime": true
+        }
+    },
+    "prefer-stable": true,
+    "require": {
+        "php": ">=8.5.2",
+        "doctrine/dbal": "^4.0",
+        "doctrine/doctrine-bundle": "^2.13",
+        "doctrine/orm": "^3.0",
+        "symfony/console": "^7.4",
+        "symfony/dotenv": "^8.0",
+        "symfony/framework-bundle": "^7.2",
+        "symfony/runtime": "^7.2",
+        "symfony/twig-bundle": "^7.2",
+        "symfony/yaml": "^7.2"
+    },
+    "require-dev": {
+        "symfony/browser-kit": "^7.2",
+        "symfony/css-selector": "^7.2"
+    }
+}

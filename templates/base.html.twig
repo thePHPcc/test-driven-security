@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NoteHub{% endblock %}</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        nav { margin-bottom: 2rem; border-bottom: 1px solid #ccc; padding-bottom: 1rem; }
+        nav a { margin-right: 1rem; }
+        .note { border: 1px solid #ddd; padding: 1rem; margin-bottom: 1rem; border-radius: 4px; }
+        .note h3 { margin-top: 0; }
+        form { margin-bottom: 1rem; }
+        input, textarea, button { padding: 0.5rem; margin: 0.25rem 0; }
+        textarea { width: 100%; min-height: 100px; }
+        pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+        .meta { color: #666; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{{ path('note_index') }}">Notes</a>
+        <a href="{{ path('admin_tools') }}">Admin Tools</a>
+    </nav>
+    {% block body %}{% endblock %}
+</body>
+</html>
