@@ -2,5 +2,6 @@
 /.env.*.local
 /.idea
 /.phpunit.cache
+/config/reference.php
 /var
 /vendor
