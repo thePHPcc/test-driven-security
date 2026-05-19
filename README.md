@@ -60,7 +60,7 @@ public function sql_injection_with_always_true_condition_should_not_return_all_n
 
 #### Fix
 
-Use parameterized queries:
+Use parameterised queries:
 
 ```php
 public function findBySearchQuery(string $query): array
@@ -261,5 +261,5 @@ The basic functionality tests (page loads, note creation) will **PASS**.
 
 ## Key Takeaway
 
-If these tests had been written *before* the application code (TDD), the vulnerabilities would never have been introduced.
+If these tests had been written *before* the application code (TDD), the vulnerabilities would have never been introduced.
 The tests define the security contract; the code must satisfy it.
