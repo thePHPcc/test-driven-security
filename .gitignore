@@ -2,6 +2,7 @@
 /.env.*.local
 /.idea
 /.phpunit.cache
+/.php-cs-fixer.cache
 /config/reference.php
 /var
 /vendor
