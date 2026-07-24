@@ -1,2 +1,8 @@
+* text=auto eol=lf
+
 /tools/* binary
+
 *.php diff=php
+*.blade.php diff=html
+*.css diff=css
+*.md diff=markdown

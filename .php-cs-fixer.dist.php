@@ -1,7 +1,9 @@
 <?php declare(strict_types=1);
 $finder = PhpCsFixer\Finder::create()
     ->files()
-    ->in(__DIR__ . '/src')
+    ->in(__DIR__ . '/app')
+    ->in(__DIR__ . '/database')
+    ->in(__DIR__ . '/routes')
     ->in(__DIR__ . '/tests')
 ;
 
