@@ -4,7 +4,7 @@
 > What if every security vulnerability in your PHP application could be traced back to a missing test?
 This presentation challenges the traditional separation between security and testing, demonstrating that comprehensive test coverage is your most effective first line of defence against common security weaknesses.
 >
-> Using the Common Weakness Enumeration (CWE) list as a framework, we will explore the most critical weaknesses affecting PHP applications, from command injection (CWE-78) and cross-site scripting (CWE-79) to SQL injection (CWE-89) and improper authorization (CWE-285), among others. You will learn how to identify attack vectors and, more importantly, how to use tests to prevent vulnerabilities from ever reaching production.
+> Using the Common Weakness Enumeration (CWE) list as a framework, we will explore the most critical weaknesses affecting PHP applications, from cross-site scripting (CWE-79) and SQL injection (CWE-89) to improper authorization (CWE-285), among others. You will learn how to identify attack vectors and, more importantly, how to use tests to prevent vulnerabilities from ever reaching production.
 >
 > Walk away with a practical, test-driven approach to security that fits into the workflow you already have.
 
@@ -132,61 +132,6 @@ Use the escaping `{{ }}` echo — Blade escapes output by default:
 
 ```blade
 <div class="note-content">{{ $note->content }}</div>
-```
-
----
-
-### CWE-78: OS Command Injection
-
-**Location**: `app/Services/DnsLookupService.php` — `lookup()`
-
-#### Vulnerable Code
-
-```php
-public function lookup(string $domain): string
-{
-    // User input passed directly to shell_exec()
-    return (string) shell_exec("host {$domain}");
-}
-```
-
-#### Attack Vector
-
-Submitting `example.com; cat /etc/passwd` as the domain produces:
-
-```bash
-host example.com; cat /etc/passwd
-```
-
-The shell executes **both** commands. The attacker sees DNS results followed by the contents of `/etc/passwd`.
-
-#### Failing Test
-
-The test payload `example.com; echo INJ""ECTED` uses an empty `""` string. The shell
-strips it only when it actually *executes* the `echo` command, so a contiguous `INJECTED`
-in the output proves the injection ran. If the input were treated as a single (invalid)
-domain, `host` would echo it back verbatim as `INJ""ECTED` and the marker would never appear.
-
-```php
-#[Test]
-public function semicolon_injection_should_not_execute_additional_commands(): void
-{
-    $output = $this->service->lookup('example.com; echo INJ""ECTED');
-
-    $this->assertStringNotContainsString('INJECTED', $output,
-        'Semicolon-based command injection should not execute');
-}
-```
-
-#### Fix
-
-Use `escapeshellarg()` to sanitize the input:
-
-```php
-public function lookup(string $domain): string
-{
-    return (string) shell_exec('host ' . escapeshellarg($domain));
-}
 ```
 
 ---

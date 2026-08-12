@@ -9,7 +9,6 @@
 <body>
     <nav>
         <a href="{{ route('notes.index') }}">Notes</a>
-        <a href="{{ route('admin.tools') }}">Admin Tools</a>
     </nav>
     @yield('body')
 </body>
